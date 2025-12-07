@@ -1,0 +1,27 @@
+{
+  "name": "cypress-pom-advanced",
+  "version": "1.0.0",
+  "description": "Cypress 13 POM framework with Mochawesome, Allure, LambdaTest, Gitpod, multi-env",
+  "scripts": {
+    "cy:open": "cypress open",
+    "cy:run": "cypress run",
+    "cy:run:qa": "cypress run --env env=qa",
+    "cy:run:uat": "cypress run --env env=uat",
+    "cy:run:prod": "cypress run --env env=prod",
+    "lt:run": "lambdatest-cypress run",
+    "report:merge": "npx mochawesome-merge ./test-results/mochawesome/*.json -o ./test-results/mochawesome/mochawesome-merged.json",
+    "report:html": "npx mochawesome-report-generator ./test-results/mochawesome/mochawesome-merged.json -o ./test-results/mochawesome/html",
+    "report:allure": "npx allure generate ./test-results/allure-results -o ./test-results/allure-report --clean"
+  },
+  "devDependencies": {
+    "@shelex/cypress-allure-plugin": "^2.40.0",
+    "cypress": "^15.7.0",
+    "cypress-audit": "^1.1.0",
+    "cypress-axe": "^1.5.0",
+    "cypress-xpath": "^1.6.2",
+    "lambdatest-cypress-cli": "^2.5.4",
+    "mochawesome": "^7.1.3",
+    "mochawesome-merge": "^4.3.0",
+    "mochawesome-report-generator": "^6.2.0"
+  }
+}

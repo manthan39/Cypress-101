@@ -1,0 +1,52 @@
+version: "0.1"
+globalTimeout: 90
+testSuiteTimeout: 90
+testSuiteStep: 90
+runson: ${matrix.os}
+cypress: true
+concurrency: 2
+jobLabel:
+  - heJob
+pre:
+  - npm install --legacy-peer-deps
+  - npm install cypress@15.7.0 --legacy-peer-deps
+  - npm install --legacy-peer-deps
+cacheKey: '{{ checksum "package.lock.json" }}'
+cacheDirectories:
+  - node_modules
+  - cypressCache
+env:
+  CYPRESS_CACHE_FOLDER: cypressCache
+  HYPEREXECUTE_CUSTOM_BUILD: Cypress POM - Cloud Video Enabled
+matrix:
+  browser:
+    - Chrome-latest
+    - Chrome-latest
+    - Chrome-latest
+  test:
+    - cypress/e2e/tests/sliderTest.cy.js
+    - cypress/e2e/tests/inputFormTest.cy.js
+  os:
+    - win
+    - MacOS Big Sur
+testSuites:
+  - npx cypress run --browser=$browser --headed --config video=false --spec $test
+cypressOps:
+  DedicatedProxy: false
+  Build: Cypress POM - Cloud Video Enabled
+  BuildTags: []
+  Tags: []
+  Network: true
+  GeoLocation: ""
+  ReporterConfigFile: base_reporter_config.json
+  ProjectAutoCreate: true
+uploadArtefacts: []
+project:
+  name: cypress_project
+  differentialUpload:
+    enabled: true
+    ttlHours: 60
+combineTasksInMatrixMode: true
+runtime:
+  language: node
+  version: 16.18.1

@@ -1,0 +1,12 @@
+{"level":"debug","time":"2025-12-06T17:24:35.087+0530","caller":"cmd/bin.go:144","msg":"cli os: darwin, cli arch: arm64"}
+{"level":"debug","time":"2025-12-06T17:24:35.839+0530","caller":"cmd/bin.go:153","msg":"Upstream version details: {Name:cli Min:0.2.265 Max:0.2.317} "}
+{"level":"info","time":"2025-12-06T17:24:35.840+0530","caller":"cmd/bin.go:162","msg":"Current binary version 0.2.297 is less than max upstream version 0.2.317."}
+{"level":"info","time":"2025-12-06T17:24:35.840+0530","caller":"updater/updater.go:63","msg":"Auto updating binary ..................."}
+{"level":"debug","time":"2025-12-06T17:24:35.840+0530","caller":"updater/updater.go:64","msg":"Download url: https://downloads.hyperexecute.cloud/hyperexecute/cli/0.2.317/darwin/hyperexecute"}
+{"level":"error","time":"2025-12-06T17:24:41.075+0530","caller":"cmd/bin.go:166","msg":"2025-12-06T17:24:34+05:30    error    Unable to update binary: \u001b[91mERR::BIN::UPD\u001b[0m     Unable to update binary. open /usr/local/bin/.hyperexecute.new: permission denied"}
+{"level":"debug","time":"2025-12-06T17:24:59.586+0530","caller":"cmd/bin.go:144","msg":"cli os: darwin, cli arch: arm64"}
+{"level":"debug","time":"2025-12-06T17:25:00.428+0530","caller":"cmd/bin.go:153","msg":"Upstream version details: {Name:cli Min:0.2.265 Max:0.2.317} "}
+{"level":"info","time":"2025-12-06T17:25:00.429+0530","caller":"cmd/bin.go:162","msg":"Current binary version 0.2.297 is less than max upstream version 0.2.317."}
+{"level":"info","time":"2025-12-06T17:25:00.429+0530","caller":"updater/updater.go:63","msg":"Auto updating binary ..................."}
+{"level":"debug","time":"2025-12-06T17:25:00.429+0530","caller":"updater/updater.go:64","msg":"Download url: https://downloads.hyperexecute.cloud/hyperexecute/cli/0.2.317/darwin/hyperexecute"}
+{"level":"error","time":"2025-12-06T17:25:05.897+0530","caller":"cmd/bin.go:166","msg":"2025-12-06T17:24:58+05:30    error    Unable to update binary: \u001b[91mERR::BIN::UPD\u001b[0m     Unable to update binary. open /usr/local/bin/.hyperexecute.new: permission denied"}

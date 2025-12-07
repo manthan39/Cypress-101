@@ -1,0 +1,39 @@
+globalTimeout: 300
+testSuiteTimeout: 240
+retryOnFailure: true
+
+matrix:
+  os: ["Windows", "macOS"]
+  viewport: ["desktop", "mobile"]
+
+runson: ${os}
+
+pre:
+  - npm install
+
+env:
+  CYPRESS_CACHE_FOLDER: ./cache
+  LT_USERNAME: ${LT_USERNAME}
+  LT_ACCESS_KEY: ${LT_ACCESS_KEY}
+
+run:
+  command: |
+    if [ "${viewport}" = "mobile" ]; then
+      echo "Running in Virtual Mobile Viewport: 360x740"
+      npx cypress run --config viewportWidth=360,viewportHeight=740 --config-file cypress.config.js --spec "cypress/e2e/tests/inputFormTest.cy.js"
+    else
+      echo "Running Desktop Viewport"
+      npx cypress run --config viewportWidth=1366,viewportHeight=768 --config-file cypress.config.js --spec "cypress/e2e/tests/sliderTest.cy.js"
+    fi
+
+uploadArtefacts:
+  - cypress/videos/**
+  - cypress/screenshots/**
+
+report:
+  type: html
+
+report:
+  type: html
+  retain_outputs: true   # <-- ⭐ add this
+

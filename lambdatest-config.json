@@ -1,0 +1,43 @@
+{
+  "lambdatest_auth": {
+    "username": "shubhamgupta131294",
+    "access_key": "LT_OWEAVJCy4UAVpMVaSbTt0KUNKKLjGFFP1WFCMla2r8d5I2G"
+  },
+
+  "browsers": [
+    {
+      "browser": "Chrome",
+      "platform": "Windows 10",
+      "versions": ["latest"]
+    },
+    {
+      "browser": "Chrome",
+      "platform": "MacOS Big Sur",
+      "versions": ["latest"]
+    },
+    {
+      "browser": "Chrome",
+      "platform": "Windows 10",
+      "versions": ["latest"],
+      "resolution": "360x740"
+    }
+  ],
+
+"run_settings": {
+  "cy": "--config-file cypress.config.js",
+  "build_name": "Cypress POM - Cloud Video Enabled",
+  "parallels": 2,
+  "specs": "cypress/e2e/tests/sliderTest.cy.js,cypress/e2e/tests/inputFormTest.cy.js",
+  "network": true,
+  "console": true,
+  "video": true,
+  "visual": true,
+  "debug": true,
+  "resolution": "1920x1080",
+  "headless": false,
+  "record_video": true,
+  "record_screenshots": true,
+  "reporter_config_file": "base_reporter_config.json"
+}
+
+}
